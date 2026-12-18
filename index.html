@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#390715" />
+
+  <title>Happy Birthday, Mama Ji! 🎂🎁</title>
+  <meta
+    name="description"
+    content="Dil se banaya gaya ek khaas birthday surprise — Mama Ji ko Janmdin ki Hardik Shubhkamnayein!"
+  />
+
+  <!-- Open Graph tags so WhatsApp link previews look warm & festive -->
+  <meta property="og:title" content="Happy Birthday, Mama Ji! 🎂🎁" />
+  <meta
+    property="og:description"
+    content="Tap karke apna khaas birthday gift kholein aur Mama Ji ke liye yeh pyaara surprise dekhein 🎉"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="photos/photo-04.webp" />
+
+  <!-- Emoji SVG Favicon (zero extra asset needed) -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>"
+  />
+
+  <!-- Google Fonts: Playfair Display (editorial serif) + Poppins (clean mobile sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Canvas for Confetti & Celebration Bursts -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Celebration Balloons Layer (used on Welcome & Cake Celebration) -->
+  <div id="celebration-balloons" class="balloons-overlay" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       STEP 1: WELCOME SCREEN (GIFT BOX)
+       ======================================================================= -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome gift surprise">
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle royal gold corner ornaments -->
+    <div class="ornament ornament-tl" aria-hidden="true"></div>
+    <div class="ornament ornament-tr" aria-hidden="true"></div>
+    <div class="ornament ornament-bl" aria-hidden="true"></div>
+    <div class="ornament ornament-br" aria-hidden="true"></div>
+
+    <div class="welcome-inner">
+      <p id="welcome-eyebrow" class="welcome-eyebrow">✨ Ek Khaas Surprise Aapke Liye ✨</p>
+      <h1 class="welcome-title">Janmdin Mubarak!</h1>
+      <p id="welcome-subtitle" class="welcome-subtitle">Dil se banaya gaya ek chhota sa tohfa</p>
+
+      <!-- Interactive 3D-feel Gift Box Button -->
+      <button
+        id="gift-trigger"
+        class="gift-trigger"
+        type="button"
+        aria-label="Tap to open birthday gift"
+      >
+        <span class="gift-glow-ring" aria-hidden="true"></span>
+        <span class="gift-box" id="gift-box" aria-hidden="true">
+          <!-- Lid + Bow -->
+          <span class="gift-lid">
+            <span class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+            </span>
+            <span class="gift-lid-ribbon"></span>
+          </span>
+          <!-- Box Body -->
+          <span class="gift-body">
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-ribbon-h"></span>
+            <span class="gift-tag">For Mama Ji</span>
+          </span>
+        </span>
+        <span id="welcome-tap-text" class="tap-pill">Tap to open 🎁</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN CELEBRATION PAGE (REVEALED DIRECTLY ON GIFT TAP)
+       ======================================================================= -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Scattered 1:1 Animated Background Photo Frames (Injected at varied positions by app.js) -->
+    <div id="bg-photo-stage" class="bg-photo-stage" aria-hidden="true"></div>
+
+    <!-- Floating Top Controls (Music Toggle) -->
+    <div class="floating-topbar">
+      <button
+        id="music-toggle"
+        class="music-pill"
+        type="button"
+        aria-label="Toggle background music"
+        aria-pressed="true"
+      >
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span id="music-status-label">Music On</span>
+      </button>
+    </div>
+
+    <!-- Custom optional audio element (used if config.music.src is set) -->
+    <audio id="bg-audio" loop preload="none"></audio>
+
+    <!-- ---------------------------------------------------------------------
+         STEP 3: HERO + PERSONALIZED WISH + HEARTFELT LETTER (TYPEWRITER)
+         --------------------------------------------------------------------- -->
+    <section id="hero-section" class="section hero-section">
+      <div class="container hero-container">
+        <!-- Personalized Visitor Banner -->
+        <div class="visitor-wish-banner reveal-item">
+          <span id="personalized-visitor-wish">
+            Dil se Mama Ji ko Janmdin ki Hardik Shubhkamnayein 🎉
+          </span>
+        </div>
+
+        <div class="hero-badges reveal-item">
+          <span id="hero-badge-text" class="badge badge-gold">Janmdin Special Celebration ✨</span>
+          <span id="hero-age-pill" class="badge badge-maroon hidden"></span>
+        </div>
+
+        <h1 class="hero-heading reveal-item">
+          <span id="hero-heading-prefix">Happy Birthday,</span>
+          <span id="hero-mama-name" class="hero-name-highlight">Mama Ji!</span>
+          <span aria-hidden="true">🎂</span>
+        </h1>
+
+        <!-- Royal Golden Portrait Frame -->
+        <div class="hero-portrait-wrap reveal-item">
+          <div class="hero-portrait-halo" aria-hidden="true"></div>
+          <figure class="hero-portrait-frame">
+            <img
+              id="hero-photo"
+              src="photos/photo-04.webp"
+              alt="Mama Ji smiling"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <figcaption id="hero-photo-ribbon" class="portrait-ribbon">
+              Duniya Ke Best Mama Ji 👑
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Heartfelt Hinglish Typewriter Letter -->
+        <article class="letter-card reveal-item" aria-label="Birthday message for Mama Ji">
+          <div class="letter-corner tl" aria-hidden="true"></div>
+          <div class="letter-corner tr" aria-hidden="true"></div>
+          <div class="letter-corner bl" aria-hidden="true"></div>
+          <div class="letter-corner br" aria-hidden="true"></div>
+
+          <h2 id="letter-title" class="letter-title">Dil Se Ek Pyara Sa Paigaam 💌</h2>
+
+          <div class="typewriter-box">
+            <div id="typewriter-text" class="typewriter-text" aria-live="polite"></div>
+            <span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="letter-footer">
+            <button
+              id="skip-typewriter-btn"
+              type="button"
+              class="btn-link"
+            >
+              Pura message padhein →
+            </button>
+            <p id="letter-signoff" class="letter-signoff hidden">
+              Aapke Sabhi Apnon Ki Taraf Se, Bahut Saara Pyaar ❤️
+            </p>
+          </div>
+        </article>
+
+        <a href="#gallery-section" class="scroll-cue" aria-label="Scroll to photo gallery">
+          <span>Yaadein Dekhein</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         STEP 4: PHOTO GALLERY (SLIDESHOW + RESPONSIVE GRID + LIGHTBOX)
+         --------------------------------------------------------------------- -->
+    <section id="gallery-section" class="section gallery-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Memories Forever</span>
+          <h2 id="gallery-title" class="section-title">Khubsurat Yaadein 📸</h2>
+          <p id="gallery-subtitle" class="section-subtitle">
+            Har tasveer mein chhupi hai ek pyaari si kahani — tap karke bada dekhein
+          </p>
+        </header>
+
+        <!-- Featured Smooth Slideshow with Fade + Ken Burns Zoom -->
+        <div class="slideshow-card reveal-item" id="slideshow">
+          <div class="slideshow-viewport" id="slideshow-viewport">
+            <!-- Slides injected by app.js -->
+          </div>
+
+          <button
+            id="slide-prev"
+            class="slide-nav slide-prev"
+            type="button"
+            aria-label="Previous photo"
+          >
+            ‹
+          </button>
+          <button
+            id="slide-next"
+            class="slide-nav slide-next"
+            type="button"
+            aria-label="Next photo"
+          >
+            ›
+          </button>
+
+          <div class="slideshow-controls">
+            <button
+              id="slide-play-toggle"
+              class="slide-play-btn"
+              type="button"
+              aria-label="Pause slideshow"
+            >
+              ⏸
+            </button>
+            <div id="slide-dots" class="slide-dots" role="tablist" aria-label="Slide selector"></div>
+            <button
+              id="slide-enlarge-btn"
+              class="slide-play-btn"
+              type="button"
+              aria-label="Enlarge current photo"
+              title="Bada dekhein"
+            >
+              ⤢
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Memory Grid (Auto-loops if fewer photos are configured) -->
+        <div id="gallery-grid" class="gallery-grid" aria-label="Photo memories grid">
+          <!-- Cards injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         STEP 5: INTERACTIVE BIRTHDAY CAKE + MAKE A WISH + PHOONK MARO + MIC
+         --------------------------------------------------------------------- -->
+    <section id="cake-section" class="section cake-section">
+      <div class="container cake-container">
+        <header class="section-header section-header-light reveal-item">
+          <span class="section-kicker kicker-gold">Make A Wish</span>
+          <h2 id="cake-title" class="section-title">Cake Time! 🎂</h2>
+          <p id="cake-subtitle" class="section-subtitle">
+            Chaliye ek pyara sa wish maang kar candles bujhate hain
+          </p>
+        </header>
+
+        <!-- "Make a wish 🌟" Moment Banner -->
+        <div id="wish-banner" class="wish-banner reveal-item">
+          <span class="wish-star" aria-hidden="true">🌟</span>
+          <p id="wish-prompt-text" class="wish-prompt-text">
+            Aankhein band karo, ek pyaari si wish mango... 🌟
+          </p>
+        </div>
+
+        <!-- Animated SVG/CSS Birthday Cake Stage -->
+        <div id="cake-stage" class="cake-stage reveal-item">
+          <div class="cake-ambient-glow" id="cake-ambient-glow" aria-hidden="true"></div>
+
+          <!-- Dynamic Candles Layer sits directly on top of the cake top tier -->
+          <div id="candles-layer" class="candles-layer" aria-label="Birthday candles"></div>
+
+          <!-- Handcrafted Layered Birthday Cake SVG -->
+          <svg
+            class="cake-svg"
+            viewBox="0 0 360 220"
+            role="img"
+            aria-label="Festive layered birthday cake"
+          >
+            <defs>
+              <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b88628" />
+                <stop offset="50%" stop-color="#f7dc8f" />
+                <stop offset="100%" stop-color="#b88628" />
+              </linearGradient>
+              <linearGradient id="creamTier" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff8ee" />
+                <stop offset="100%" stop-color="#f3dfca" />
+              </linearGradient>
+              <linearGradient id="maroonTier" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8b1b3a" />
+                <stop offset="100%" stop-color="#580c21" />
+              </linearGradient>
+              <linearGradient id="goldDrip" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f8dc8d" />
+                <stop offset="100%" stop-color="#c98f27" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft drop shadow -->
+            <ellipse cx="180" cy="204" rx="144" ry="12" fill="rgba(0,0,0,0.35)" />
+
+            <!-- Cake Pedestal Stand -->
+            <rect x="162" y="178" width="36" height="22" rx="4" fill="url(#plateGrad)" />
+            <ellipse cx="180" cy="200" rx="68" ry="9" fill="url(#plateGrad)" />
+            <ellipse cx="180" cy="178" rx="138" ry="15" fill="url(#plateGrad)" />
+            <ellipse cx="180" cy="175" rx="132" ry="12" fill="#fce8b2" opacity="0.55" />
+
+            <!-- Bottom Cake Tier (Royal Maroon Velvet) -->
+            <path
+              d="M66 112 L66 168 C66 180 294 180 294 168 L294 112 Z"
+              fill="url(#maroonTier)"
+            />
+            <ellipse cx="180" cy="112" rx="114" ry="16" fill="#9c2244" />
+
+            <!-- Decorative gold pearls along bottom rim -->
+            <g fill="#f5d47a">
+              <circle cx="78" cy="170" r="4.2" />
+              <circle cx="98" cy="173" r="4.2" />
+              <circle cx="118" cy="175" r="4.2" />
+              <circle cx="139" cy="176" r="4.2" />
+              <circle cx="160" cy="177" r="4.2" />
+              <circle cx="180" cy="177.5" r="4.2" />
+              <circle cx="200" cy="177" r="4.2" />
+              <circle cx="221" cy="176" r="4.2" />
+              <circle cx="242" cy="175" r="4.2" />
+              <circle cx="262" cy="173" r="4.2" />
+              <circle cx="282" cy="170" r="4.2" />
+            </g>
+
+            <!-- Golden Cream Drip on Bottom Tier -->
+            <path
+              d="M66 112 Q84 128 96 118 Q108 144 120 120 Q135 138 148 119 Q164 146 180 121 Q196 144 212 120 Q228 139 242 119 Q256 142 268 119 Q280 128 294 112 L294 106 Q180 120 66 106 Z"
+              fill="url(#goldDrip)"
+            />
+
+            <!-- Plaque on front of bottom tier -->
+            <rect x="122" y="138" width="116" height="24" rx="12" fill="#fff7e6" stroke="#e4b756" stroke-width="1.5" />
+            <text
+              x="180"
+              y="154"
+              text-anchor="middle"
+              font-family="Playfair Display, Georgia, serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#6e132b"
+            >
+              Happy Birthday
+            </text>
+
+            <!-- Top Cake Tier (Warm Ivory Cream) -->
+            <path
+              d="M98 52 L98 106 C98 117 262 117 262 106 L262 52 Z"
+              fill="url(#creamTier)"
+            />
+            <ellipse cx="180" cy="52" rx="82" ry="14" fill="#fffdf8" stroke="#f0d595" stroke-width="1.5" />
+
+            <!-- Maroon & Gold Berry Drip on Top Tier -->
+            <path
+              d="M98 52 Q114 70 126 59 Q138 82 150 61 Q165 78 180 62 Q196 81 210 61 Q224 77 236 60 Q248 70 262 52 L262 49 Q180 63 98 49 Z"
+              fill="#8b1b3a"
+            />
+
+            <!-- Little colorful sprinkles / cherries on top tier -->
+            <circle cx="122" cy="51" r="4" fill="#d9385a" />
+            <circle cx="180" cy="55" r="4.3" fill="#d9385a" />
+            <circle cx="238" cy="51" r="4" fill="#d9385a" />
+            <circle cx="150" cy="54" r="3" fill="#e6b64c" />
+            <circle cx="210" cy="54" r="3" fill="#e6b64c" />
+          </svg>
+        </div>
+
+        <!-- Celebration Message (appears after all candles blow out) -->
+        <div id="cake-celebration" class="cake-celebration hidden" aria-live="polite">
+          <div class="celebration-title">
+            🎉 <span id="cake-celebration-heading">Happy Birthday, Mama Ji!</span> 🎉
+          </div>
+          <p id="cake-celebration-subtext" class="celebration-subtext">
+            Aapki har dua aur har khwaish poori ho! ✨
+          </p>
+        </div>
+
+        <!-- Interactive Cake Buttons -->
+        <div id="cake-controls" class="cake-controls reveal-item">
+          <button id="make-wish-btn" type="button" class="btn btn-gold">
+            Make a Wish 🌟
+          </button>
+          <button id="blow-btn" type="button" class="btn btn-primary-glow">
+            Phoonk Maro 💨
+          </button>
+          <button id="mic-blow-btn" type="button" class="btn btn-outline-light">
+            Mic se Phoonk Maaro 🎤
+          </button>
+        </div>
+
+        <!-- Live Microphone Breath Meter (shown when mic listening is active) -->
+        <div id="mic-meter-wrap" class="mic-meter-wrap hidden" aria-live="polite">
+          <div class="mic-meter-header">
+            <span id="mic-status-text">Phone ke mic par tez phoonk maarein... 💨</span>
+            <button id="mic-stop-btn" type="button" class="mic-cancel-btn">Cancel</button>
+          </div>
+          <div class="mic-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="mic-meter-fill" class="mic-meter-fill"></div>
+          </div>
+        </div>
+
+        <!-- Helpful Mic Feedback / Fallback Notice -->
+        <p id="mic-feedback" class="mic-feedback hidden" role="status"></p>
+
+        <!-- Relight Candles Button (shown after blowing out) -->
+        <div id="relight-wrap" class="relight-wrap hidden">
+          <button id="relight-btn" type="button" class="btn btn-ghost-light">
+            Dobara Candles Jalayein 🕯️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         STEP 6: ENDING BLESSING + REPLAY
+         --------------------------------------------------------------------- -->
+    <section id="ending-section" class="section ending-section">
+      <div class="container">
+        <div class="ending-card reveal-item">
+          <div class="ending-crest" aria-hidden="true">🙏✨</div>
+          <h2 id="ending-blessing" class="ending-blessing">
+            Aap humesha khush rahein, swasth rahein 🙏
+          </h2>
+          <p id="ending-subtext" class="ending-subtext">
+            Ishwar se yahi prarthana hai ki aapke chehre ki yeh muskaan hamesha barkarar rahe aur har din nayi khushiyan laaye.
+          </p>
+
+          <p id="ending-visitor-sign" class="ending-visitor-sign"></p>
+
+          <div class="ending-actions">
+            <button id="replay-btn" type="button" class="btn btn-secondary">
+              Replay 🔁
+            </button>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>Made with ❤️ &amp; Blessings for <span id="footer-mama-name">Mama Ji</span></p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       LIGHTBOX MODAL FOR ENLARGED PHOTOS
+       ======================================================================= -->
+  <div
+    id="lightbox-modal"
+    class="lightbox-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged photo viewer"
+  >
+    <button
+      id="lightbox-close"
+      class="lightbox-close"
+      type="button"
+      aria-label="Close photo viewer"
+    >
+      ✕
+    </button>
+
+    <button
+      id="lightbox-prev"
+      class="lightbox-nav lightbox-prev"
+      type="button"
+      aria-label="Previous photo"
+    >
+      ‹
+    </button>
+
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption-bar">
+        <p id="lightbox-caption"></p>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+      </figcaption>
+    </figure>
+
+    <button
+      id="lightbox-next"
+      class="lightbox-nav lightbox-next"
+      type="button"
+      aria-label="Next photo"
+    >
+      ›
+    </button>
+  </div>
+
+  <!-- Scripts loaded in clean dependency order (works both via HTTP & file://) -->
+  <script defer src="config.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/cake.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

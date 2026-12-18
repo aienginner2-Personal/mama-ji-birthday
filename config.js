@@ -25,7 +25,7 @@ window.BIRTHDAY_CONFIG = {
     // Main portrait photo shown in the hero section
     heroPhoto: "photos/photo-04.webp",
     heroPhotoAlt: "Mama Ji smiling in front of golden Happy Birthday balloons",
-    heroPhotoRibbon: "Duniya Ke Best Mama Ji 👑",
+    heroPhotoRibbon: "Best Mama Ji 👑",
   },
 
   // 2. WELCOME SCREEN
